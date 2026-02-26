@@ -1,0 +1,430 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-three-tier-role-based-access-control-system-public-role-read-only-access-to-all-public-pages-coach-role-can-edit-only-their-assigned-team-s-roster-game-stats-and-highlights-admin-role-full-crud-access-to-all-data",
+      "featureTitle": "Implement three-tier role-based access control system: Public role (read-only access to all public pages), Coach role (can edit only their assigned team's roster, game stats, and highlights), Admin role (full CRUD access to all data)",
+      "files": [
+        "frontend/src/components/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-home-page-with-sections-current-season-quick-links-featured-games-highlights-carousel-top-players-leaderboard-points-rebounds-assists-leaders-latest-results-grid-upcoming-games-list",
+      "featureTitle": "Build Home page with sections: current season quick links, featured games/highlights carousel, top players leaderboard (points, rebounds, assists leaders), latest results grid, upcoming games list",
+      "files": [
+        "frontend/src/components/GameCard.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-standings-page-with-filters-for-season-division-gender-age-group-and-table-displaying-team-name-clickable-to-team-page-gp-w-l-pct-pf-pa-diff-streak-last-5-record-sorted-by-winning-percentage-descending",
+      "featureTitle": "Build Standings page with filters for Season, Division, Gender, Age group and table displaying: Team name (clickable to team page), GP, W, L, PCT, PF, PA, DIFF, Streak, Last 5 record, sorted by winning percentage descending",
+      "files": [
+        "frontend/src/pages/StandingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-schedule-results-page-with-filters-for-season-division-team-displaying-game-cards-with-date-time-location-team-names-logos-score-if-final-status-badge-scheduled-live-final-clickable-to-game-page",
+      "featureTitle": "Build Schedule & Results page with filters for Season, Division, Team, displaying game cards with date/time, location, team names/logos, score (if final), status badge (Scheduled/Live/Final), clickable to game page",
+      "files": [
+        "frontend/src/components/GameStatusBadge.tsx",
+        "frontend/src/pages/SchedulePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-teams-directory-page-displaying-team-cards-with-logo-name-city-division-clickable-to-individual-team-page-with-search-functionality-to-filter-teams-by-name",
+      "featureTitle": "Build Teams Directory page displaying team cards with logo, name, city, division, clickable to individual team page, with search functionality to filter teams by name",
+      "files": [
+        "frontend/src/pages/TeamsDirectoryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-players-directory-page-with-search-box-and-filters-team-season-age-group-displaying-player-cards-with-photo-name-position-team-clickable-to-individual-player-page",
+      "featureTitle": "Build Players Directory page with search box and filters (team, season, age group), displaying player cards with photo, name, position, team, clickable to individual player page",
+      "files": [
+        "frontend/src/pages/PlayersDirectoryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-team-page-with-header-logo-name-city-primary-secondary-colors-coach-name-and-tabs-roster-tab-with-season-dropdown-showing-players-for-selected-season-with-jersey-numbers-and-positions-schedule-tab-showing-team-s-games-for-selected-season-team-stats-tab-showing-season-totals-and-per-game-averages-results-tab-showing-game-history-with-scores-highlights-tab-showing-clips-tagged-to-this-team",
+      "featureTitle": "Build Team Page with header (logo, name, city, primary/secondary colors, coach name), and tabs: Roster tab with season dropdown showing players for selected season with jersey numbers and positions, Schedule tab showing team's games for selected season, Team Stats tab showing season totals and per-game averages, Results tab showing game history with scores, Highlights tab showing clips tagged to this team",
+      "files": [
+        "frontend/src/pages/TeamPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-player-page-with-bio-section-name-age-height-position-hometown-school-photo-season-selector-dropdown-stats-section-showing-ppg-rpg-apg-spg-bpg-and-totals-for-selected-season-recent-games-table-last-5-games-with-box-score-lines-clips-section-showing-highlights-tagged-to-player-career-timeline-visualization-showing-performance-across-multiple-seasons",
+      "featureTitle": "Build Player Page with bio section (name, age, height, position, hometown, school, photo), season selector dropdown, stats section showing PPG/RPG/APG/SPG/BPG and totals for selected season, recent games table (last 5 games with box score lines), clips section showing highlights tagged to player, career timeline visualization showing performance across multiple seasons",
+      "files": [
+        "frontend/src/pages/PlayerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-game-page-with-matchup-header-showing-teams-logos-score-status-scheduled-live-final-date-time-location-team-statistics-comparison-table-box-score-tables-for-both-teams-all-players-with-minutes-points-rebounds-assists-shooting-stats-embedded-highlight-clips-section-showing-game-and-player-highlights",
+      "featureTitle": "Build Game Page with matchup header showing teams, logos, score, status (Scheduled/Live/Final), date/time, location, team statistics comparison table, box score tables for both teams (all players with minutes, points, rebounds, assists, shooting stats), embedded highlight clips section showing game and player highlights",
+      "files": [
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-admin-dashboard-landing-page-with-navigation-tiles-for-seasons-divisions-teams-players-games-stats-highlights-each-tile-clickable-to-respective-management-page-only-accessible-to-admin-and-coach-roles",
+      "featureTitle": "Build Admin Dashboard landing page with navigation tiles for: Seasons, Divisions, Teams, Players, Games, Stats, Highlights, each tile clickable to respective management page, only accessible to Admin and Coach roles",
+      "files": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-season-manager-admin-page-with-form-to-create-seasons-name-start-date-end-date-is-active-ability-to-create-divisions-within-season-name-rules-json-list-view-of-all-seasons-with-edit-delete-actions-only-accessible-to-admin-role",
+      "featureTitle": "Build Season Manager admin page with form to create seasons (name, start_date, end_date, is_active), ability to create divisions within season (name, rules_json), list view of all seasons with edit/delete actions, only accessible to Admin role",
+      "files": [
+        "frontend/src/pages/admin/SeasonManagerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-team-manager-admin-page-with-form-to-create-edit-teams-name-city-logo-url-primary-color-secondary-color-coach-name-home-court-assign-team-to-season-and-division-via-teamseason-records-list-view-of-all-teams-with-search-edit-delete-actions-accessible-to-admin-role-full-access-and-coach-role-can-only-edit-their-assigned-team",
+      "featureTitle": "Build Team Manager admin page with form to create/edit teams (name, city, logo_url, primary_color, secondary_color, coach_name, home_court), assign team to season and division via TeamSeason records, list view of all teams with search, edit/delete actions, accessible to Admin role (full access) and Coach role (can only edit their assigned team)",
+      "files": [
+        "frontend/src/pages/admin/TeamManagerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-player-manager-admin-page-with-form-to-create-edit-players-first-name-last-name-dob-height-position-hometown-school-bio-photo-url-list-view-with-search-and-filters-edit-delete-actions-accessible-to-admin-and-coach-roles",
+      "featureTitle": "Build Player Manager admin page with form to create/edit players (first_name, last_name, dob, height, position, hometown, school, bio, photo_url), list view with search and filters, edit/delete actions, accessible to Admin and Coach roles",
+      "files": [
+        "frontend/src/pages/admin/PlayerManagerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-roster-manager-admin-page-to-assign-players-to-teams-per-season-with-form-to-select-season-team-player-jersey-number-status-active-injured-list-view-showing-current-rosters-grouped-by-team-and-season-edit-delete-roster-assignments-accessible-to-admin-all-teams-and-coach-only-their-team",
+      "featureTitle": "Build Roster Manager admin page to assign players to teams per season with form to select season, team, player, jersey_number, status (active/injured), list view showing current rosters grouped by team and season, edit/delete roster assignments, accessible to Admin (all teams) and Coach (only their team)",
+      "files": [
+        "frontend/src/pages/admin/RosterManagerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-game-manager-admin-page-with-form-to-create-edit-games-season-id-division-id-date-time-location-home-team-id-away-team-id-status-dropdown-with-options-scheduled-live-final-home-score-away-score-list-view-with-filters-season-division-team-status-edit-delete-actions-accessible-to-admin-and-coach-roles",
+      "featureTitle": "Build Game Manager admin page with form to create/edit games (season_id, division_id, date_time, location, home_team_id, away_team_id, status dropdown with options: Scheduled/Live/Final, home_score, away_score), list view with filters (season, division, team, status), edit/delete actions, accessible to Admin and Coach roles",
+      "files": [
+        "frontend/src/pages/admin/GameManagerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-stats-entry-admin-page-to-enter-box-scores-per-player-per-game-form-to-select-game-then-display-roster-for-both-teams-input-fields-for-each-player-minutes-points-rebounds-assists-steals-blocks-fg-made-fg-att-three-made-three-att-ft-made-ft-att-turnovers-fouls-auto-calculate-team-totals-when-individual-stats-are-entered-save-playergamestats-and-teamgamestats-records-accessible-to-admin-and-coach-roles",
+      "featureTitle": "Build Stats Entry admin page to enter box scores per player per game: form to select game, then display roster for both teams, input fields for each player (minutes, points, rebounds, assists, steals, blocks, fg_made, fg_att, three_made, three_att, ft_made, ft_att, turnovers, fouls), auto-calculate team totals when individual stats are entered, save PlayerGameStats and TeamGameStats records, accessible to Admin and Coach roles",
+      "files": [
+        "frontend/src/pages/admin/StatsEntryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-highlights-manager-admin-page-with-form-to-add-highlight-clips-season-id-game-id-optional-clip-title-clip-url-for-embedded-videos-from-youtube-twitter-instagram-multi-select-for-team-ids-multi-select-for-player-ids-created-at-auto-set-display-embedded-video-preview-from-url-list-view-of-all-highlights-with-filters-season-game-team-player-edit-delete-actions-accessible-to-admin-and-coach-roles",
+      "featureTitle": "Build Highlights Manager admin page with form to add highlight clips (season_id, game_id optional, clip_title, clip_url for embedded videos from YouTube/Twitter/Instagram, multi-select for team_ids, multi-select for player_ids, created_at auto-set), display embedded video preview from URL, list view of all highlights with filters (season, game, team, player), edit/delete actions, accessible to Admin and Coach roles",
+      "files": [
+        "frontend/src/components/VideoEmbed.tsx",
+        "frontend/src/pages/admin/HighlightsManagerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-search-functionality-for-teams-directory-and-players-directory-text-input-that-filters-results-in-real-time-by-team-name-teams-directory-or-player-name-players-directory-case-insensitive-matching",
+      "featureTitle": "Implement search functionality for Teams Directory and Players Directory: text input that filters results in real-time by team name (Teams Directory) or player name (Players Directory), case-insensitive matching",
+      "files": [
+        "frontend/src/components/SearchInput.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-historical-season-support-across-all-pages-ensure-team-page-roster-schedule-stats-results-update-when-season-is-selected-player-page-stats-recent-games-update-when-season-is-selected-game-page-can-display-games-from-any-season-standings-page-can-show-standings-for-any-season-all-queries-must-support-season-id-filtering-to-retrieve-correct-historical-data",
+      "featureTitle": "Implement historical season support across all pages: ensure Team page roster/schedule/stats/results update when season is selected, Player page stats/recent games update when season is selected, Game page can display games from any season, Standings page can show standings for any season, all queries must support season_id filtering to retrieve correct historical data",
+      "files": [
+        "frontend/src/components/SeasonSelector.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-visual-identity-for-the-ghana-youth-basketball-league-platform-with-a-dynamic-energetic-style-inspired-by-modern-sports-leagues-use-vibrant-basketball-themed-colors-e-g-bold-oranges-deep-courts-greens-contrasting-whites-establish-clear-typographic-hierarchy-with-strong-headings-and-readable-body-text-implement-card-based-layouts-with-subtle-shadows-and-hover-effects-for-game-cards-and-player-cards-create-consistent-spacing-and-grid-systems-across-all-pages-ensure-responsive-design-for-mobile-and-desktop-apply-team-brand-colors-primary-secondary-to-team-specific-pages-while-maintaining-overall-site-coherence",
+      "featureTitle": "Design a cohesive visual identity for the Ghana Youth Basketball League platform with a dynamic, energetic style inspired by modern sports leagues: use vibrant basketball-themed colors (e.g., bold oranges, deep courts greens, contrasting whites), establish clear typographic hierarchy with strong headings and readable body text, implement card-based layouts with subtle shadows and hover effects for game cards and player cards, create consistent spacing and grid systems across all pages, ensure responsive design for mobile and desktop, apply team brand colors (primary/secondary) to team-specific pages while maintaining overall site coherence",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-generated-images-as-static-assets-in-frontend-public-assets-generated-for-hero-background-team-placeholder-logo-player-placeholder-photo-and-highlight-thumbnail-background",
+      "featureTitle": "Render generated images as static assets in frontend/public/assets/generated for hero background, team placeholder logo, player placeholder photo, and highlight thumbnail background",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-25"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

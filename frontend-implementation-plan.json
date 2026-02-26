@@ -1,0 +1,632 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Ghana Youth Basketball League Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Implement frontend role-based access control UI with public, coach, and admin views using the authorization component",
+      "acceptanceCriteria": [
+        "Public users can view all pages without authentication",
+        "Coach users can only modify data for their assigned team",
+        "Admin users have unrestricted access to all management features",
+        "Authentication flow properly restricts access based on role"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AuthGuard.tsx",
+          "operation": "create",
+          "description": "Create AuthGuard component that checks user roles and restricts access to admin and coach routes. Use the authorization component to verify user roles via getCallerUserRole() backend method. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create LoginButton component following authorization component's usage pattern with login/logout functionality and query cache clearing on logout"
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create ProfileSetupModal component that appears on first login to collect user name using saveCallerUserProfile backend method, following authorization component's profile setup pattern"
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create useGetCallerUserProfile hook following authorization component's pattern to fetch current user profile and prevent modal flash"
+        },
+        {
+          "path": "frontend/src/hooks/useUserRole.ts",
+          "operation": "create",
+          "description": "Create useUserRole hook to fetch and cache current user role via getCallerUserRole backend method"
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Home page with current season quick links, featured highlights carousel, top players leaderboard, latest results, and upcoming games",
+      "acceptanceCriteria": [
+        "Home page displays current season data by default",
+        "Featured highlights carousel shows embedded video clips",
+        "Top players leaderboard shows top 5 in each category",
+        "Latest results show last 10 finalized games",
+        "Upcoming games show next 10 scheduled games"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create HomePage component with hero section using generated image at frontend/public/assets/generated/hero-basketball.dim_1920x600.png, featured highlights carousel with embedded videos, top players leaderboard (points/rebounds/assists leaders), latest results grid, and upcoming games list. Fetch data from backend using getAllActiveSeasons, getHighlightsBySeason, and getGamesBySeason methods. Calculate player leaderboards from aggregated PlayerGameStats."
+        },
+        {
+          "path": "frontend/src/components/HighlightCarousel.tsx",
+          "operation": "create",
+          "description": "Create HighlightCarousel component that displays embedded video players from YouTube/Twitter/Instagram URLs using generated image frontend/public/assets/generated/highlight-bg.dim_800x450.png as thumbnail background for clips"
+        },
+        {
+          "path": "frontend/src/components/GameCard.tsx",
+          "operation": "create",
+          "description": "Create GameCard component to display game information with team logos, scores, date/time, location, and status badges. Use team brand colors where available and generated image frontend/public/assets/generated/team-placeholder.dim_256x256.png for teams without logos."
+        },
+        {
+          "path": "frontend/src/components/PlayerLeaderboardCard.tsx",
+          "operation": "create",
+          "description": "Create PlayerLeaderboardCard component to display top 5 players for each stat category (PPG, RPG, APG) with player photo and stats. Use generated image frontend/public/assets/generated/player-placeholder.dim_400x400.png for players without photos."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Standings page with season/division/gender/age filters and standings table with all required columns",
+      "acceptanceCriteria": [
+        "All filter options work correctly",
+        "Standings table shows all required columns",
+        "Teams are sorted by PCT (winning percentage)",
+        "Clicking team name navigates to team page",
+        "Page defaults to current season and shows all divisions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StandingsPage.tsx",
+          "operation": "create",
+          "description": "Create StandingsPage component with filters for season, division, gender, and age group. Display standings table with columns: Team name (clickable), GP, W, L, PCT, PF, PA, DIFF, Streak, Last 5. Fetch games via getGamesBySeason and compute standings client-side from finalized games. Sort by PCT descending."
+        },
+        {
+          "path": "frontend/src/components/StandingsTable.tsx",
+          "operation": "create",
+          "description": "Create StandingsTable component to render standings data with team logos, clickable team names, and all required stat columns with proper formatting and sorting"
+        },
+        {
+          "path": "frontend/src/hooks/useStandingsCalculation.ts",
+          "operation": "create",
+          "description": "Create useStandingsCalculation hook to compute standings from game data: calculate GP, W, L, PCT, PF, PA, DIFF, Streak, and Last 5 games record for each team in selected division"
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build Schedule & Results page with season/division/team filters displaying game cards with all details and status",
+      "acceptanceCriteria": [
+        "Filter controls work correctly",
+        "Game cards display all required information",
+        "Status is visually distinguished (Scheduled/Live/Final)",
+        "Scores only show for finalized games",
+        "Clicking game card navigates to game detail page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SchedulePage.tsx",
+          "operation": "create",
+          "description": "Create SchedulePage component with filters for season, division, and team. Display game cards showing date/time, location, team names/logos, scores (if final), status badges. Fetch games via getGamesBySeason and filter client-side. Cards are clickable to game detail page."
+        },
+        {
+          "path": "frontend/src/components/GameStatusBadge.tsx",
+          "operation": "create",
+          "description": "Create GameStatusBadge component to visually display game status (Scheduled/Live/Final) with distinct styling for each status"
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build Teams Directory page with team cards and search functionality",
+      "acceptanceCriteria": [
+        "All teams are displayed as cards in a grid layout",
+        "Each card shows team logo, name, city, and division",
+        "Search box filters teams in real-time",
+        "Clicking card navigates to team detail page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TeamsDirectoryPage.tsx",
+          "operation": "create",
+          "description": "Create TeamsDirectoryPage component displaying team cards in grid layout with search input. Fetch all teams via getAllTeams backend method. Filter teams client-side by name based on search input. Use generated image frontend/public/assets/generated/team-placeholder.dim_256x256.png for teams without logos."
+        },
+        {
+          "path": "frontend/src/components/TeamCard.tsx",
+          "operation": "create",
+          "description": "Create TeamCard component to display team logo, name, city, and division. Cards are clickable and navigate to team detail page. Apply team brand colors as accents."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build Players Directory page with search and filters displaying player cards",
+      "acceptanceCriteria": [
+        "Search filters players by name in real-time",
+        "Team, season, and age group filters work correctly",
+        "Player cards display photo, name, position, current team",
+        "Clicking card navigates to player detail page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PlayersDirectoryPage.tsx",
+          "operation": "create",
+          "description": "Create PlayersDirectoryPage component with search input and filters for team, season, and age group. Display player cards in grid layout. Fetch players via getAllPlayers and rosters via getRosterBySeason. Filter client-side by name, team, and season. Use generated image frontend/public/assets/generated/player-placeholder.dim_400x400.png for players without photos."
+        },
+        {
+          "path": "frontend/src/components/PlayerCard.tsx",
+          "operation": "create",
+          "description": "Create PlayerCard component to display player photo, name, position, and current team. Cards are clickable and navigate to player detail page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build Team Page with header, team colors, and tabs for roster, schedule, stats, results, and highlights",
+      "acceptanceCriteria": [
+        "Header displays all team information with brand colors applied",
+        "Season selector changes roster, schedule, stats, and results to match selected season",
+        "Roster shows correct players assigned to team for that season",
+        "Stats tab shows both totals and per-game averages",
+        "Highlights tab displays embedded video clips tagged to team"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TeamPage.tsx",
+          "operation": "create",
+          "description": "Create TeamPage component with header displaying team logo, name, city, brand colors, and coach name. Include season selector dropdown and tabs for Roster, Schedule, Team Stats, Results, and Highlights. Fetch team via getTeam, team seasons via getTeamSeasonsByTeam, roster via getRosterByTeamAndSeason, games via getGamesByTeam, and highlights filtering client-side by team_ids. Apply team primary_color and secondary_color throughout the page design."
+        },
+        {
+          "path": "frontend/src/components/TeamRosterTab.tsx",
+          "operation": "create",
+          "description": "Create TeamRosterTab component to display roster table with player names (clickable), jersey numbers, and positions for selected season. Fetch roster players and link to player pages."
+        },
+        {
+          "path": "frontend/src/components/TeamScheduleTab.tsx",
+          "operation": "create",
+          "description": "Create TeamScheduleTab component to display team's games for selected season using GameCard components"
+        },
+        {
+          "path": "frontend/src/components/TeamStatsTab.tsx",
+          "operation": "create",
+          "description": "Create TeamStatsTab component to display team season statistics: aggregate TeamGameStats to show total points, rebounds, assists, and calculate per-game averages"
+        },
+        {
+          "path": "frontend/src/components/TeamResultsTab.tsx",
+          "operation": "create",
+          "description": "Create TeamResultsTab component to display finalized game history with scores using GameCard components"
+        },
+        {
+          "path": "frontend/src/components/TeamHighlightsTab.tsx",
+          "operation": "create",
+          "description": "Create TeamHighlightsTab component to display embedded highlight clips tagged to this team using generated image frontend/public/assets/generated/highlight-bg.dim_800x450.png as thumbnail backgrounds"
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Build Player Page with bio, season selector, stats, recent games, clips, and career timeline",
+      "acceptanceCriteria": [
+        "Bio section displays all player information and photo",
+        "Season selector updates stats and recent games for chosen season",
+        "Stats show both per-game averages and season totals",
+        "Recent games table shows last 5 games with key stats",
+        "Clips section shows embedded videos tagged to player",
+        "Career timeline visualizes player's performance across all seasons they played"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PlayerPage.tsx",
+          "operation": "create",
+          "description": "Create PlayerPage component with bio section (name, age, height, position, hometown, school, photo), season selector, stats section (PPG/RPG/APG/SPG/BPG and totals), recent games table (last 5), clips section, and career timeline chart. Fetch player via getPlayer, roster via getRosterBySeason filtered by player_id, and player game stats via getPlayerGameStatsByPlayer. Aggregate stats per season to calculate averages. Use generated image frontend/public/assets/generated/player-placeholder.dim_400x400.png if player has no photo."
+        },
+        {
+          "path": "frontend/src/components/PlayerStatsSection.tsx",
+          "operation": "create",
+          "description": "Create PlayerStatsSection component to display season stats: PPG, RPG, APG, SPG, BPG, FG%, 3P%, FT%, total minutes, and games played for selected season"
+        },
+        {
+          "path": "frontend/src/components/PlayerRecentGamesTable.tsx",
+          "operation": "create",
+          "description": "Create PlayerRecentGamesTable component to display last 5 games with box score stats (points, rebounds, assists, minutes, shooting stats) for selected season"
+        },
+        {
+          "path": "frontend/src/components/PlayerHighlightsSection.tsx",
+          "operation": "create",
+          "description": "Create PlayerHighlightsSection component to display embedded highlight clips tagged to player using generated image frontend/public/assets/generated/highlight-bg.dim_800x450.png as thumbnail backgrounds"
+        },
+        {
+          "path": "frontend/src/components/PlayerCareerTimeline.tsx",
+          "operation": "create",
+          "description": "Create PlayerCareerTimeline component to visualize player's PPG, RPG, APG across multiple seasons using a line chart or bar chart"
+        },
+        {
+          "path": "frontend/src/hooks/usePlayerSeasonStats.ts",
+          "operation": "create",
+          "description": "Create usePlayerSeasonStats hook to aggregate PlayerGameStats for a specific player and season: calculate PPG, RPG, APG, SPG, BPG, FG%, 3P%, FT%, total minutes, and games played"
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Build Game Page with matchup header, team stats comparison, box scores, and embedded highlights",
+      "acceptanceCriteria": [
+        "Header shows complete matchup information with team branding",
+        "Status is clearly displayed with appropriate styling",
+        "Team stats comparison shows key metrics side-by-side",
+        "Box scores display all players who participated with complete stats",
+        "Highlights section embeds clips tagged to this game",
+        "Player names in box score are clickable to player pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "create",
+          "description": "Create GamePage component with matchup header (teams, logos, score, status, date/time, location), team statistics comparison table, box score tables for both teams (all players with full stats), and embedded highlight clips. Fetch game via getGame, teams via getTeam, player game stats via getPlayerGameStatsByGame, team game stats via getTeamGameStatsByGame, and highlights via getHighlightsByGame. Apply team brand colors to respective sections."
+        },
+        {
+          "path": "frontend/src/components/GameMatchupHeader.tsx",
+          "operation": "create",
+          "description": "Create GameMatchupHeader component to display teams, logos, score (if final), status badge, date/time, and location with team brand colors applied"
+        },
+        {
+          "path": "frontend/src/components/GameBoxScore.tsx",
+          "operation": "create",
+          "description": "Create GameBoxScore component to display player stats table for one team: player names (clickable), minutes, points, rebounds, assists, steals, blocks, shooting stats (FG, 3P, FT). Fetch players via getPlayer for names."
+        },
+        {
+          "path": "frontend/src/components/TeamStatsComparison.tsx",
+          "operation": "create",
+          "description": "Create TeamStatsComparison component to display side-by-side team statistics comparison: points, rebounds, assists, shooting percentages"
+        },
+        {
+          "path": "frontend/src/components/GameHighlightsSection.tsx",
+          "operation": "create",
+          "description": "Create GameHighlightsSection component to display embedded highlight clips tagged to this game using generated image frontend/public/assets/generated/highlight-bg.dim_800x450.png as thumbnail backgrounds"
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Build Admin Dashboard with navigation tiles to management sections, restricted to Admin and Coach roles",
+      "acceptanceCriteria": [
+        "Dashboard shows all management section tiles",
+        "Tiles are visually organized and clearly labeled",
+        "Clicking tile navigates to respective management page",
+        "Dashboard is only accessible to authenticated Admin or Coach users",
+        "Coach users see limited tile options (cannot access Seasons, Divisions management)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create AdminDashboard component with navigation tiles for Seasons, Divisions, Teams, Players, Roster, Games, Stats Entry, and Highlights. Wrap with AuthGuard to restrict access to Admin and Coach roles. Conditionally show Seasons and Divisions tiles only to Admin users. Tiles are clickable and navigate to respective management pages."
+        },
+        {
+          "path": "frontend/src/components/DashboardTile.tsx",
+          "operation": "create",
+          "description": "Create DashboardTile component to display management section icons and labels as clickable cards"
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Build Season Manager admin page to create seasons and divisions with form validation, Admin-only access",
+      "acceptanceCriteria": [
+        "Admin can create new seasons with all required fields",
+        "Admin can add multiple divisions to a season",
+        "List view shows all seasons with their divisions",
+        "Edit and delete operations work correctly",
+        "Only Admin role can access this page",
+        "Form validation prevents overlapping active seasons"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/SeasonManagerPage.tsx",
+          "operation": "create",
+          "description": "Create SeasonManagerPage component with form to create/edit seasons (name, start_date, end_date, is_active) and divisions (name, rules_json). Display list of all seasons with edit/delete actions. Wrap with AuthGuard requiring Admin role. Use createSeason, updateSeason, deleteSeason, createDivision, updateDivision, deleteDivision backend methods. Fetch seasons via getAllSeasons and divisions via getDivisionsBySeason. Validate that only one season can be active at a time."
+        },
+        {
+          "path": "frontend/src/components/admin/SeasonForm.tsx",
+          "operation": "create",
+          "description": "Create SeasonForm component with inputs for name, start_date, end_date, and is_active checkbox with date pickers"
+        },
+        {
+          "path": "frontend/src/components/admin/DivisionForm.tsx",
+          "operation": "create",
+          "description": "Create DivisionForm component with inputs for season selection, division name, and rules_json text area"
+        },
+        {
+          "path": "frontend/src/components/admin/SeasonsList.tsx",
+          "operation": "create",
+          "description": "Create SeasonsList component to display all seasons with nested divisions, edit and delete buttons for each"
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Build Team Manager admin page to create/edit teams and assign to seasons, accessible to Admin (full) and Coach (own team only)",
+      "acceptanceCriteria": [
+        "Admin can create and edit any team",
+        "Coach can only edit their assigned team's information",
+        "Form includes all team fields including logo URL and color pickers",
+        "Team can be assigned to multiple seasons with different divisions",
+        "List view supports search by team name",
+        "Logo URL displays preview in form"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/TeamManagerPage.tsx",
+          "operation": "create",
+          "description": "Create TeamManagerPage component with form to create/edit teams (name, city, logo_url, primary_color, secondary_color) and TeamSeason assignments (coach_name, home_court, season_id, division_id). Display list of all teams with search. Wrap with AuthGuard allowing Admin and Coach roles. For Coach users, use getCoachAssignment to get assigned team_id and restrict editing to that team only. Use createTeam, updateTeam, deleteTeam, createTeamSeason, updateTeamSeason backend methods. Fetch teams via getAllTeams. Display logo preview from logo_url. Use generated image frontend/public/assets/generated/team-placeholder.dim_256x256.png as fallback in preview."
+        },
+        {
+          "path": "frontend/src/components/admin/TeamForm.tsx",
+          "operation": "create",
+          "description": "Create TeamForm component with inputs for name, city, logo_url (with preview), primary_color and secondary_color pickers, and TeamSeason section to assign to seasons with coach and home court fields"
+        },
+        {
+          "path": "frontend/src/components/admin/TeamsList.tsx",
+          "operation": "create",
+          "description": "Create TeamsList component to display all teams with search input, edit and delete buttons (delete disabled for Coach users)"
+        },
+        {
+          "path": "frontend/src/hooks/useCoachAssignment.ts",
+          "operation": "create",
+          "description": "Create useCoachAssignment hook to fetch coach's assigned team_id via getCoachAssignment backend method for current user"
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Build Player Manager admin page to create/edit players with bio and photo, accessible to Admin and Coach roles",
+      "acceptanceCriteria": [
+        "Admin can create and edit any player",
+        "Coach can create and edit players",
+        "Form includes all player biographical fields",
+        "Photo URL field displays preview",
+        "List view supports search by player name",
+        "Height field accepts standard format (e.g., 6'2\")"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/PlayerManagerPage.tsx",
+          "operation": "create",
+          "description": "Create PlayerManagerPage component with form to create/edit players (first_name, last_name, dob, height, position, hometown, school, bio, photo_url). Display list with search. Wrap with AuthGuard allowing Admin and Coach roles. Use createPlayer, updatePlayer, deletePlayer backend methods. Fetch players via getAllPlayers. Display photo preview from photo_url. Use generated image frontend/public/assets/generated/player-placeholder.dim_400x400.png as fallback in preview."
+        },
+        {
+          "path": "frontend/src/components/admin/PlayerForm.tsx",
+          "operation": "create",
+          "description": "Create PlayerForm component with inputs for all player fields including date picker for dob, height input (format validation), position dropdown, photo_url with preview, and bio text area"
+        },
+        {
+          "path": "frontend/src/components/admin/PlayersList.tsx",
+          "operation": "create",
+          "description": "Create PlayersList component to display all players with search input and edit/delete buttons for each"
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Build Roster Manager admin page to assign players to teams per season with jersey number validation, accessible to Admin (all teams) and Coach (own team)",
+      "acceptanceCriteria": [
+        "Admin can assign any player to any team for any season",
+        "Coach can only manage rosters for their assigned team",
+        "Form validates jersey number uniqueness within team/season",
+        "List view groups rosters by season and team",
+        "Status dropdown includes active and injured options",
+        "Cannot assign same player to multiple teams in same season"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/RosterManagerPage.tsx",
+          "operation": "create",
+          "description": "Create RosterManagerPage component with form to assign players to teams per season: select season, team (filtered by coach assignment for Coach users), player, jersey_number, status (active/injured). Display list grouped by season and team. Wrap with AuthGuard allowing Admin and Coach roles. For Coach users, filter teams to only their assigned team. Use createRoster, updateRoster, deleteRoster backend methods. Fetch rosters via getRosterBySeason. Validate jersey number uniqueness within team/season client-side. Validate player is not assigned to multiple teams in same season."
+        },
+        {
+          "path": "frontend/src/components/admin/RosterForm.tsx",
+          "operation": "create",
+          "description": "Create RosterForm component with dropdowns for season, team, player, input for jersey_number, and status dropdown (active/injured)"
+        },
+        {
+          "path": "frontend/src/components/admin/RostersList.tsx",
+          "operation": "create",
+          "description": "Create RostersList component to display rosters grouped by season and team with edit/delete buttons"
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Build Game Manager admin page to create/edit games with status and scores, accessible to Admin and Coach roles",
+      "acceptanceCriteria": [
+        "Admin can create games for any teams",
+        "Coach can create games involving their team",
+        "Status can be manually set to Scheduled, Live, or Final",
+        "Scores can be entered when status is Live or Final",
+        "List view filters work correctly",
+        "Cannot create game with same team as both home and away",
+        "Date/time picker for scheduling"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/GameManagerPage.tsx",
+          "operation": "create",
+          "description": "Create GameManagerPage component with form to create/edit games (season_id, division_id, date_time, location, home_team_id, away_team_id, status dropdown: Scheduled/Live/Final, home_score, away_score). Display list with filters for season, division, team, status. Wrap with AuthGuard allowing Admin and Coach roles. For Coach users, restrict to games involving their assigned team. Use createGame, updateGame, deleteGame backend methods. Fetch games via getGamesBySeason. Validate home_team_id != away_team_id. Enable score inputs only when status is Live or Final."
+        },
+        {
+          "path": "frontend/src/components/admin/GameForm.tsx",
+          "operation": "create",
+          "description": "Create GameForm component with dropdowns for season, division, home team, away team, date/time picker, location input, status dropdown, and score inputs (conditionally enabled based on status)"
+        },
+        {
+          "path": "frontend/src/components/admin/GamesList.tsx",
+          "operation": "create",
+          "description": "Create GamesList component to display games with filters (season, division, team, status) and edit/delete buttons"
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Build Stats Entry admin page to enter player box scores per game with auto-calculated team totals, accessible to Admin and Coach roles",
+      "acceptanceCriteria": [
+        "Admin can enter stats for any game",
+        "Coach can enter stats only for games involving their team",
+        "Form shows rosters for both teams in selected game",
+        "All stat fields accept numeric input with validation",
+        "Team totals (points, rebounds, assists, etc.) are calculated automatically from player stats",
+        "Stats are saved as PlayerGameStats and aggregated into TeamGameStats",
+        "Form prevents saving if shooting attempts are less than makes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/StatsEntryPage.tsx",
+          "operation": "create",
+          "description": "Create StatsEntryPage component to enter box scores: select game, display rosters for both teams, input fields for each player (minutes, points, rebounds, assists, steals, blocks, fg_made, fg_att, three_made, three_att, ft_made, ft_att, turnovers, fouls). Auto-calculate team totals. Wrap with AuthGuard allowing Admin and Coach roles. For Coach users, restrict to games involving their assigned team. Use createPlayerGameStats, updatePlayerGameStats, createTeamGameStats, updateTeamGameStats backend methods. Fetch game via getGame, rosters via getRosterByTeamAndSeason. Validate shooting: fg_made <= fg_att, three_made <= three_att, ft_made <= ft_att."
+        },
+        {
+          "path": "frontend/src/components/admin/StatsEntryForm.tsx",
+          "operation": "create",
+          "description": "Create StatsEntryForm component with game selector dropdown and two team sections, each displaying roster with stat input fields for each player"
+        },
+        {
+          "path": "frontend/src/components/admin/PlayerStatRow.tsx",
+          "operation": "create",
+          "description": "Create PlayerStatRow component with numeric inputs for all stat fields (minutes, points, rebounds, assists, steals, blocks, fg_made, fg_att, three_made, three_att, ft_made, ft_att, turnovers, fouls)"
+        },
+        {
+          "path": "frontend/src/hooks/useTeamTotalsCalculation.ts",
+          "operation": "create",
+          "description": "Create useTeamTotalsCalculation hook to aggregate player stats into team totals: sum points, rebounds, assists from all players"
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Build Highlights Manager admin page to add video clips with embedded preview and multi-select tagging, accessible to Admin and Coach roles",
+      "acceptanceCriteria": [
+        "Admin can create highlights for any game/team/player",
+        "Coach can create highlights for their team and players",
+        "Form accepts YouTube, Twitter, and Instagram URLs",
+        "Video preview displays embedded player from URL",
+        "Multi-select allows tagging multiple teams and players",
+        "Game association is optional (can be team/player highlight without specific game)",
+        "List view filters by season, game, team, or player",
+        "Clips display as embedded players on public pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/HighlightsManagerPage.tsx",
+          "operation": "create",
+          "description": "Create HighlightsManagerPage component with form to add highlights (season_id, game_id optional, clip_title, clip_url, multi-select team_ids, multi-select player_ids). Display embedded video preview from URL. List view with filters for season, game, team, player. Wrap with AuthGuard allowing Admin and Coach roles. For Coach users, restrict team and player selections to their assigned team. Use createHighlight, updateHighlight, deleteHighlight backend methods. Fetch highlights via getHighlightsBySeason. Use generated image frontend/public/assets/generated/highlight-bg.dim_800x450.png as thumbnail in list view."
+        },
+        {
+          "path": "frontend/src/components/admin/HighlightForm.tsx",
+          "operation": "create",
+          "description": "Create HighlightForm component with inputs for season, game (optional), clip_title, clip_url, multi-select for teams, multi-select for players, and embedded video preview"
+        },
+        {
+          "path": "frontend/src/components/admin/HighlightsList.tsx",
+          "operation": "create",
+          "description": "Create HighlightsList component to display highlights with filters (season, game, team, player) and edit/delete buttons"
+        },
+        {
+          "path": "frontend/src/components/VideoEmbed.tsx",
+          "operation": "create",
+          "description": "Create VideoEmbed component to render embedded video players from YouTube, Twitter, and Instagram URLs with responsive iframe sizing"
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Implement real-time search functionality for Teams and Players directories with case-insensitive matching",
+      "acceptanceCriteria": [
+        "Search input appears prominently on both directory pages",
+        "Results filter as user types without page reload",
+        "Search is case-insensitive",
+        "Search matches partial names",
+        "Clear search button resets results"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SearchInput.tsx",
+          "operation": "create",
+          "description": "Create reusable SearchInput component with text input, clear button, and onChange callback for real-time filtering"
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Implement season selectors across all pages to support historical data viewing with correct filtering",
+      "acceptanceCriteria": [
+        "All pages with season selectors correctly filter data by selected season",
+        "Roster assignments display correct players for each season",
+        "Player stats show accurate data for each season they played",
+        "Team stats reflect correct season data",
+        "Standings compute correctly for historical seasons",
+        "No data leakage between seasons"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SeasonSelector.tsx",
+          "operation": "create",
+          "description": "Create reusable SeasonSelector dropdown component that fetches all seasons via getAllSeasons and allows selection with onChange callback. Default to current active season."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Design cohesive basketball-themed visual identity with vibrant colors, card layouts, and responsive design",
+      "acceptanceCriteria": [
+        "Color palette is vibrant and basketball-themed, avoiding generic blue and purple",
+        "Typography is legible with clear hierarchy",
+        "Card components have consistent styling with hover states",
+        "Layout is responsive and works on mobile devices",
+        "Team pages incorporate team-specific brand colors",
+        "Overall design feels modern and energetic, appropriate for a youth sports league"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with basketball-themed color palette using vibrant oranges, deep court greens, and contrasting whites. Define CSS custom properties for primary, secondary, and accent colors. Add base styles for cards with subtle shadows and hover effects. Ensure responsive typography with clear hierarchy."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom basketball-themed colors (vibrant oranges, court greens, whites) and spacing system. Add custom box-shadow utilities for card hover effects. Configure responsive breakpoints for mobile and desktop."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create Layout component with header navigation (links to Home, Standings, Schedule, Teams, Players, Admin for authenticated users), footer, and main content area. Apply consistent spacing and responsive design. Include LoginButton in header."
+        }
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "summary": "Wire generated images as static assets for hero, team placeholder, player placeholder, and highlight thumbnail",
+      "acceptanceCriteria": [
+        "All generated images are placed in frontend/public/assets/generated directory",
+        "Hero background image is displayed on home page header",
+        "Team placeholder logo is used for teams without custom logos",
+        "Player placeholder photo is used for players without headshots",
+        "Highlight thumbnail background is used for video embed cards"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register all routes in React Router: / (HomePage), /standings (StandingsPage), /schedule (SchedulePage), /teams (TeamsDirectoryPage), /teams/:id (TeamPage), /players (PlayersDirectoryPage), /players/:id (PlayerPage), /games/:id (GamePage), /admin (AdminDashboard), /admin/seasons (SeasonManagerPage), /admin/teams (TeamManagerPage), /admin/players (PlayerManagerPage), /admin/roster (RosterManagerPage), /admin/games (GameManagerPage), /admin/stats (StatsEntryPage), /admin/highlights (HighlightsManagerPage). Wrap admin routes with AuthGuard. Apply Layout component to all routes."
+        }
+      ]
+    }
+  ]
+}

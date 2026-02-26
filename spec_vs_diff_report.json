@@ -1,0 +1,159 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-23T02:24:29.436Z",
+  "summary": "The diff implements a comprehensive Ghana Youth Basketball League platform with backend data models, role-based access control, frontend pages for public viewing, and admin management interfaces. Most core requirements are implemented, but several gaps exist in standings calculations, player/team statistics aggregation, and some UI features. Generated images are not placed in the required directory.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Create backend queries to auto-calculate standings including Streak and Last 5 games record",
+      "reason": "The backend (main.mo) is truncated and does not show implementation of standings calculation queries with Streak or Last 5 games record",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Create backend queries to aggregate player season statistics",
+      "reason": "The backend file is truncated; no evidence of player statistics aggregation functions (PPG, RPG, APG, shooting percentages) is visible",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Create backend queries to aggregate team season statistics",
+      "reason": "The backend file is truncated; no evidence of team statistics aggregation functions is visible",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Build Home page with featured games/highlights carousel, top players leaderboard, latest results grid, upcoming games list",
+      "reason": "HomePage.tsx is not included in the diff; cannot verify implementation of carousel, leaderboard, results grid, or upcoming games sections",
+      "evidence": []
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Build Standings page with filters for Season, Division, Gender, Age group",
+      "reason": "StandingsPage.tsx is not included in the diff; cannot verify filter implementation or standings table",
+      "evidence": []
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Build Schedule & Results page with filters for Season, Division, Team",
+      "reason": "SchedulePage.tsx is not included in the diff; cannot verify filter controls or game cards implementation",
+      "evidence": []
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Build Teams Directory page displaying team cards with search functionality",
+      "reason": "TeamsDirectoryPage.tsx is not included in the diff; cannot verify team cards display or search implementation",
+      "evidence": []
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Build Players Directory page with search box and filters",
+      "reason": "PlayersDirectoryPage.tsx is not included in the diff; cannot verify search and filter functionality",
+      "evidence": []
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Build Team Page with header and tabs for Roster, Schedule, Team Stats, Results, Highlights",
+      "reason": "TeamPage.tsx is not included in the diff; cannot verify tab implementation or season selector functionality",
+      "evidence": []
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Build Player Page with bio section, season selector, stats section, recent games table, clips section, career timeline visualization",
+      "reason": "PlayerPage.tsx is not included in the diff; cannot verify player page implementation including career timeline visualization",
+      "evidence": []
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Build Game Page with matchup header, team statistics comparison table, box score tables, embedded highlight clips section",
+      "reason": "GamePage.tsx is not included in the diff; cannot verify game page implementation including box scores and team comparison",
+      "evidence": []
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Build Admin Dashboard landing page with navigation tiles",
+      "reason": "AdminDashboard component is imported but the file itself is not included in the diff; cannot verify tile layout and Coach role restrictions",
+      "evidence": []
+    },
+    {
+      "id": "REQ-25",
+      "requirement": "Render generated images as static assets in frontend/public/assets/generated",
+      "reason": "No generated image files are present in the diff; the directory frontend/public/assets/generated is not created or populated",
+      "evidence": []
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile system with ProfileSetupModal and profile storage",
+      "reason": "BuildRequest does not specify user profiles, profile setup modals, or storing user names/emails. Only role-based access (Admin/Coach/Public) was requested, not user profile management",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/Layout.tsx"
+      ]
+    },
+    {
+      "description": "Blob storage functionality with MixinStorage",
+      "reason": "BuildRequest explicitly states video highlights must be embedded links only, not uploaded files. Blob storage was not requested and contradicts non-goals",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Dark mode theme switching with ThemeProvider",
+      "reason": "BuildRequest does not specify dark mode or theme switching functionality",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css"
+      ]
+    }
+  ],
+  "confidence": 0.65,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/GameCard.tsx",
+    "frontend/src/components/GameStatusBadge.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/SearchInput.tsx",
+    "frontend/src/components/SeasonSelector.tsx",
+    "frontend/src/components/VideoEmbed.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminDashboard.tsx",
+    "frontend/src/pages/GamePage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/PlayerPage.tsx",
+    "frontend/src/pages/PlayersDirectoryPage.tsx",
+    "frontend/src/pages/SchedulePage.tsx",
+    "frontend/src/pages/StandingsPage.tsx",
+    "frontend/src/pages/TeamPage.tsx",
+    "frontend/src/pages/TeamsDirectoryPage.tsx",
+    "frontend/src/pages/admin/GameManagerPage.tsx",
+    "frontend/src/pages/admin/HighlightsManagerPage.tsx",
+    "frontend/src/pages/admin/PlayerManagerPage.tsx",
+    "frontend/src/pages/admin/RosterManagerPage.tsx",
+    "frontend/src/pages/admin/SeasonManagerPage.tsx",
+    "frontend/src/pages/admin/StatsEntryPage.tsx",
+    "frontend/src/pages/admin/TeamManagerPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,571 @@
+{
+  "kind": "build_request",
+  "title": "Build Ghana Youth Basketball League platform with public pages, admin portal, and historical data tracking",
+  "projectName": "Ghana Youth Basketball League",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create backend data model with tables: Season (id, name, start_date, end_date, is_active), Division (id, season_id, name, rules_json), Team (id, name, city, logo_url, primary_color, secondary_color), TeamSeason (id, team_id, season_id, division_id, coach_name, home_court), Player (id, first_name, last_name, dob, height, position, hometown, school, bio, photo_url), Roster (id, season_id, team_id, player_id, jersey_number, status), Game (id, season_id, division_id, date_time, location, home_team_id, away_team_id, status, home_score, away_score), PlayerGameStats (id, game_id, player_id, team_id, minutes, points, rebounds, assists, steals, blocks, fg_made, fg_att, three_made, three_att, ft_made, ft_att, turnovers, fouls), TeamGameStats (id, game_id, team_id, points, rebounds, assists), HighlightClip (id, season_id, game_id, clip_title, clip_url, team_ids, player_ids, created_at)",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Build database tables like this exactly"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All specified tables exist with correct field types",
+        "Foreign key relationships are properly established",
+        "Roster table correctly links players to teams per season",
+        "TeamSeason table supports multiple seasons per team"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement three-tier role-based access control system: Public role (read-only access to all public pages), Coach role (can edit only their assigned team's roster, game stats, and highlights), Admin role (full CRUD access to all data)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Role-based access: Admin only can edit data; public read-only",
+          "third Coach role"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Public users can view all pages without authentication",
+        "Coach users can only modify data for their assigned team",
+        "Admin users have unrestricted access to all management features",
+        "Authentication flow properly restricts access based on role"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create backend queries to auto-calculate standings from Game results: compute GP, W, L, PCT, PF (points for), PA (points against), DIFF, Streak, Last 5 games record, grouped by TeamSeason and Division, only including games with status 'final'",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Auto standings + leaderboards updated when games marked 'final'",
+          "Standings Engine Auto updates standings from game results"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Standings are dynamically computed from finalized game results",
+        "All required columns (GP, W, L, PCT, PF, PA, DIFF, Streak, Last 5) are calculated correctly",
+        "Standings update automatically when game status changes to 'final'",
+        "Standings are grouped by season and division"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create backend queries to aggregate player season statistics: sum PlayerGameStats grouped by player_id and season_id to calculate PPG, RPG, APG, SPG, BPG, FG%, 3P%, FT%, total minutes, total games played",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Player season stats = sum(PlayerGameStats) grouped by season",
+          "Stats: PPG/RPG/APG/SPG/BPG + totals"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player statistics are correctly aggregated per season",
+        "Per-game averages (PPG, RPG, APG, etc.) are calculated from totals",
+        "Shooting percentages (FG%, 3P%, FT%) are computed correctly",
+        "Career totals can be queried across all seasons"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create backend queries to aggregate team season statistics: sum team totals from TeamGameStats or PlayerGameStats grouped by team_id and season_id, calculating total points, rebounds, assists, and per-game averages",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Team season stats = sum(team totals) grouped by season",
+          "Team Stats (per game + totals)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Team statistics are correctly aggregated per season",
+        "Both total and per-game averages are available",
+        "Stats can be filtered by season"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build Home page with sections: current season quick links, featured games/highlights carousel, top players leaderboard (points, rebounds, assists leaders), latest results grid, upcoming games list",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Current season quick links",
+          "Featured games / highlights carousel",
+          "Top players (points/rebounds/assists)",
+          "Latest results + upcoming games"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page displays current season data by default",
+        "Featured highlights carousel shows embedded video clips",
+        "Top players leaderboard shows top 5 in each category",
+        "Latest results show last 10 finalized games",
+        "Upcoming games show next 10 scheduled games"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build Standings page with filters for Season, Division, Gender, Age group and table displaying: Team name (clickable to team page), GP, W, L, PCT, PF, PA, DIFF, Streak, Last 5 record, sorted by winning percentage descending",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Filters: Season, Division/Conference, Gender, Age group (U14/U16/U18 etc)",
+          "Table columns: GP, W, L, PCT, PF, PA, DIFF, Streak, Last 5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All filter options work correctly",
+        "Standings table shows all required columns",
+        "Teams are sorted by PCT (winning percentage)",
+        "Clicking team name navigates to team page",
+        "Page defaults to current season and shows all divisions"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build Schedule & Results page with filters for Season, Division, Team, displaying game cards with date/time, location, team names/logos, score (if final), status badge (Scheduled/Live/Final), clickable to game page",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Filters: Season, Division, Team",
+          "Game cards: date/time, location, teams, score (if final)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Filter controls work correctly",
+        "Game cards display all required information",
+        "Status is visually distinguished (Scheduled/Live/Final)",
+        "Scores only show for finalized games",
+        "Clicking game card navigates to game detail page"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build Teams Directory page displaying team cards with logo, name, city, division, clickable to individual team page, with search functionality to filter teams by name",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Cards list of teams with logo + division",
+          "Click → Team page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All teams are displayed as cards in a grid layout",
+        "Each card shows team logo, name, city, and division",
+        "Search box filters teams in real-time",
+        "Clicking card navigates to team detail page"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build Players Directory page with search box and filters (team, season, age group), displaying player cards with photo, name, position, team, clickable to individual player page",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Search + filters (team, season, age group)",
+          "Click → Player page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search filters players by name in real-time",
+        "Team, season, and age group filters work correctly",
+        "Player cards display photo, name, position, current team",
+        "Clicking card navigates to player detail page"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build Team Page with header (logo, name, city, primary/secondary colors, coach name), and tabs: Roster tab with season dropdown showing players for selected season with jersey numbers and positions, Schedule tab showing team's games for selected season, Team Stats tab showing season totals and per-game averages, Results tab showing game history with scores, Highlights tab showing clips tagged to this team",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Header: logo, colors, city, coach name",
+          "Roster (by season): dropdown season → list players",
+          "Schedule",
+          "Team Stats (per game + totals)",
+          "Results",
+          "Highlights (clips tagged to team)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Header displays all team information with brand colors applied",
+        "Season selector changes roster, schedule, stats, and results to match selected season",
+        "Roster shows correct players assigned to team for that season",
+        "Stats tab shows both totals and per-game averages",
+        "Highlights tab displays embedded video clips tagged to team"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Build Player Page with bio section (name, age, height, position, hometown, school, photo), season selector dropdown, stats section showing PPG/RPG/APG/SPG/BPG and totals for selected season, recent games table (last 5 games with box score lines), clips section showing highlights tagged to player, career timeline visualization showing performance across multiple seasons",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Bio: name, age, height, position, hometown, school",
+          "Season selector (2024, 2025…)",
+          "Stats: PPG/RPG/APG/SPG/BPG + totals",
+          "Recent Games (last 5 box score lines)",
+          "Clips section (tagged to player)",
+          "Career timeline for multi-season performance"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Bio section displays all player information and photo",
+        "Season selector updates stats and recent games for chosen season",
+        "Stats show both per-game averages and season totals",
+        "Recent games table shows last 5 games with key stats",
+        "Clips section shows embedded videos tagged to player",
+        "Career timeline visualizes player's performance across all seasons they played"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Build Game Page with matchup header showing teams, logos, score, status (Scheduled/Live/Final), date/time, location, team statistics comparison table, box score tables for both teams (all players with minutes, points, rebounds, assists, shooting stats), embedded highlight clips section showing game and player highlights",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Matchup header + score + status (Scheduled/Live/Final)",
+          "Team stats, box score tables for both teams",
+          "Clips (game highlights, player highlights)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Header shows complete matchup information with team branding",
+        "Status is clearly displayed with appropriate styling",
+        "Team stats comparison shows key metrics side-by-side",
+        "Box scores display all players who participated with complete stats",
+        "Highlights section embeds clips tagged to this game",
+        "Player names in box score are clickable to player pages"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Build Admin Dashboard landing page with navigation tiles for: Seasons, Divisions, Teams, Players, Games, Stats, Highlights, each tile clickable to respective management page, only accessible to Admin and Coach roles",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Admin Dashboard Tiles: Seasons, Divisions, Teams, Players, Games, Stats, Clips"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows all management section tiles",
+        "Tiles are visually organized and clearly labeled",
+        "Clicking tile navigates to respective management page",
+        "Dashboard is only accessible to authenticated Admin or Coach users",
+        "Coach users see limited tile options (cannot access Seasons, Divisions management)"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Build Season Manager admin page with form to create seasons (name, start_date, end_date, is_active), ability to create divisions within season (name, rules_json), list view of all seasons with edit/delete actions, only accessible to Admin role",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Season Manager Create season, divisions, schedule dates range"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can create new seasons with all required fields",
+        "Admin can add multiple divisions to a season",
+        "List view shows all seasons with their divisions",
+        "Edit and delete operations work correctly",
+        "Only Admin role can access this page",
+        "Form validation prevents overlapping active seasons"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Build Team Manager admin page with form to create/edit teams (name, city, logo_url, primary_color, secondary_color, coach_name, home_court), assign team to season and division via TeamSeason records, list view of all teams with search, edit/delete actions, accessible to Admin role (full access) and Coach role (can only edit their assigned team)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Team Manager Add team info, logos, coaches, home court"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can create and edit any team",
+        "Coach can only edit their assigned team's information",
+        "Form includes all team fields including logo URL and color pickers",
+        "Team can be assigned to multiple seasons with different divisions",
+        "List view supports search by team name",
+        "Logo URL displays preview in form"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Build Player Manager admin page with form to create/edit players (first_name, last_name, dob, height, position, hometown, school, bio, photo_url), list view with search and filters, edit/delete actions, accessible to Admin and Coach roles",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Player Manager Add player bio + headshot (optional)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can create and edit any player",
+        "Coach can create and edit players",
+        "Form includes all player biographical fields",
+        "Photo URL field displays preview",
+        "List view supports search by player name",
+        "Height field accepts standard format (e.g., 6'2\")"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Build Roster Manager admin page to assign players to teams per season with form to select season, team, player, jersey_number, status (active/injured), list view showing current rosters grouped by team and season, edit/delete roster assignments, accessible to Admin (all teams) and Coach (only their team)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Roster Manager Assign players to teams per season",
+          "Roster id, season_id, team_id, player_id, jersey_number, status (active/injured)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can assign any player to any team for any season",
+        "Coach can only manage rosters for their assigned team",
+        "Form validates jersey number uniqueness within team/season",
+        "List view groups rosters by season and team",
+        "Status dropdown includes active and injured options",
+        "Cannot assign same player to multiple teams in same season"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Build Game Manager admin page with form to create/edit games (season_id, division_id, date_time, location, home_team_id, away_team_id, status dropdown with options: Scheduled/Live/Final, home_score, away_score), list view with filters (season, division, team, status), edit/delete actions, accessible to Admin and Coach roles",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Game Manager Create games (date/time/location/teams)",
+          "status (scheduled/final)",
+          "Live with scores entered after game"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can create games for any teams",
+        "Coach can create games involving their team",
+        "Status can be manually set to Scheduled, Live, or Final",
+        "Scores can be entered when status is Live or Final",
+        "List view filters work correctly",
+        "Cannot create game with same team as both home and away",
+        "Date/time picker for scheduling"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Build Stats Entry admin page to enter box scores per player per game: form to select game, then display roster for both teams, input fields for each player (minutes, points, rebounds, assists, steals, blocks, fg_made, fg_att, three_made, three_att, ft_made, ft_att, turnovers, fouls), auto-calculate team totals when individual stats are entered, save PlayerGameStats and TeamGameStats records, accessible to Admin and Coach roles",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Stats Entry Enter box score per player per game Auto-calculate team totals"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can enter stats for any game",
+        "Coach can enter stats only for games involving their team",
+        "Form shows rosters for both teams in selected game",
+        "All stat fields accept numeric input with validation",
+        "Team totals (points, rebounds, assists, etc.) are calculated automatically from player stats",
+        "Stats are saved as PlayerGameStats and aggregated into TeamGameStats",
+        "Form prevents saving if shooting attempts are less than makes"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Build Highlights Manager admin page with form to add highlight clips (season_id, game_id optional, clip_title, clip_url for embedded videos from YouTube/Twitter/Instagram, multi-select for team_ids, multi-select for player_ids, created_at auto-set), display embedded video preview from URL, list view of all highlights with filters (season, game, team, player), edit/delete actions, accessible to Admin and Coach roles",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Highlights Manager Upload clip or paste link (YouTube/Twitter/IG) Tag: season, game, team(s), player(s)",
+          "embedlinks, maybe the video is on youtube but playable there"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can create highlights for any game/team/player",
+        "Coach can create highlights for their team and players",
+        "Form accepts YouTube, Twitter, and Instagram URLs",
+        "Video preview displays embedded player from URL",
+        "Multi-select allows tagging multiple teams and players",
+        "Game association is optional (can be team/player highlight without specific game)",
+        "List view filters by season, game, team, or player",
+        "Clips display as embedded players on public pages"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Implement search functionality for Teams Directory and Players Directory: text input that filters results in real-time by team name (Teams Directory) or player name (Players Directory), case-insensitive matching",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Search for players and teams"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search input appears prominently on both directory pages",
+        "Results filter as user types without page reload",
+        "Search is case-insensitive",
+        "Search matches partial names",
+        "Clear search button resets results"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Implement historical season support across all pages: ensure Team page roster/schedule/stats/results update when season is selected, Player page stats/recent games update when season is selected, Game page can display games from any season, Standings page can show standings for any season, all queries must support season_id filtering to retrieve correct historical data",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Historical records: view rosters + stats for prior years",
+          "Support historical seasons: any page must allow selecting season and show correct roster/stats for that season"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages with season selectors correctly filter data by selected season",
+        "Roster assignments display correct players for each season",
+        "Player stats show accurate data for each season they played",
+        "Team stats reflect correct season data",
+        "Standings compute correctly for historical seasons",
+        "No data leakage between seasons"
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Design a cohesive visual identity for the Ghana Youth Basketball League platform with a dynamic, energetic style inspired by modern sports leagues: use vibrant basketball-themed colors (e.g., bold oranges, deep courts greens, contrasting whites), establish clear typographic hierarchy with strong headings and readable body text, implement card-based layouts with subtle shadows and hover effects for game cards and player cards, create consistent spacing and grid systems across all pages, ensure responsive design for mobile and desktop, apply team brand colors (primary/secondary) to team-specific pages while maintaining overall site coherence",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette is vibrant and basketball-themed, avoiding generic blue and purple",
+        "Typography is legible with clear hierarchy",
+        "Card components have consistent styling with hover states",
+        "Layout is responsive and works on mobile devices",
+        "Team pages incorporate team-specific brand colors",
+        "Overall design feels modern and energetic, appropriate for a youth sports league"
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Render generated images as static assets in frontend/public/assets/generated for hero background, team placeholder logo, player placeholder photo, and highlight thumbnail background",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All generated images are placed in frontend/public/assets/generated directory",
+        "Hero background image is displayed on home page header",
+        "Team placeholder logo is used for teams without custom logos",
+        "Player placeholder photo is used for players without headshots",
+        "Highlight thumbnail background is used for video embed cards"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must use single-actor Motoko architecture with all logic in main actor file",
+    "Frontend immutable paths (useInternetIdentity hooks, useActor, main.tsx, ui components) must not be edited directly",
+    "All video highlights must be embedded links (YouTube, Twitter, Instagram), not uploaded files",
+    "Live game status is a manual label only; no real-time score updates during games",
+    "Coach role can only edit data for their assigned team; Admin has full access",
+    "Standings calculations must only include games with status 'final'",
+    "Roster table must support multiple seasons per player-team combination",
+    "All historical data must be preserved and accessible via season selectors"
+  ],
+  "nonGoals": [
+    "Real-time score updates during live games",
+    "Video file uploads or hosting (only embedded links)",
+    "Public user accounts or fan registration",
+    "Social sharing features",
+    "Mobile native apps",
+    "Play-by-play game tracking",
+    "Advanced analytics or predictive statistics",
+    "Multiple backend services or microservices architecture",
+    "External database integrations",
+    "SMS notifications or push alerts"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Basketball court hero background image with Ghana Youth Basketball League branding for home page header (hero-basketball.dim_1920x600.png)",
+      "Placeholder team logo icon for teams without uploaded logos, showing basketball with abstract design (team-placeholder.dim_256x256.png)",
+      "Placeholder player headshot silhouette for players without photos, showing generic athlete profile (player-placeholder.dim_400x400.png)",
+      "Featured highlight thumbnail background showing basketball action scene for video embed cards (highlight-bg.dim_800x450.png)"
+    ],
+    "edits": []
+  }
+}

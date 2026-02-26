@@ -1,0 +1,10 @@
+{
+  "frontend/src/pages/admin/GameManagerPage.tsx": "Admin page for creating, editing, and deleting games with form inputs for all game details including status (using GameStatus enum), scores, teams, and divisions with season filtering.",
+  "frontend/src/pages/admin/RosterManagerPage.tsx": "Admin page for managing team rosters per season, allowing assignment of players to teams with jersey numbers and status (using RosterStatus enum) with grouped display by team.",
+  "frontend/src/components/GameStatusBadge.tsx": "Badge component for displaying game status (Scheduled/Live/Final) using GameStatus enum with appropriate styling variants for each status type.",
+  "frontend/src/pages/SchedulePage.tsx": "Schedule and results page with season, division, and team filters displaying all games sorted chronologically using GameCard components.",
+  "frontend/src/pages/StandingsPage.tsx": "Standings page with season and division filters, calculating team standings (GP, W, L, PCT, PF, PA, DIFF) from finalized games (GameStatus.final_) with sortable table display.",
+  "frontend/src/pages/HomePage.tsx": "Home page with hero section, quick stats, featured highlights carousel, latest results, upcoming games, and top players leaderboards using GameStatus enum for filtering.",
+  "frontend/src/pages/TeamPage.tsx": "Team detail page with header, season selector, and tabs for roster (with RosterStatus), schedule, stats, results (GameStatus.final_), and highlights with team branding colors.",
+  "frontend/src/pages/GamePage.tsx": "Game detail page displaying matchup header, team statistics comparison, box scores for both teams, and embedded highlights, checking GameStatus.final_ for displaying scores and stats."
+}
